@@ -5,7 +5,7 @@
       {{ if .IsTranslated }} | {{ i18n "postAvailable" }}
       <p>
       {{ range .Translations }}
-              <a href="{{ .Permalink }}"><span class="flag flag-icon flag-icon-{{ index $.Site.Data.langFlags (.Lang) }} flag-icon-squared"></span></a>
+              <a href="{{ .Permalink }}"><span class="flag fi fi-{{ index hugo.Data.langFlags (.Lang) }}"></span></a>
           {{ end}}
       </p>
         {{ end }}
@@ -38,7 +38,7 @@
     <hr />
 
     <div class="post-info">
-      {{ partial "tags.html" . }}
+      {{ partial "tags.html" .Params.tags }}
       {{ partial "categories.html" . }}
 
       <p>
@@ -127,10 +127,10 @@
     {{ end }}
 
 
-    {{ if .Site.DisqusShortname }}
+    {{ if .Site.Config.Services.Disqus.Shortname }}
       {{ if not (eq .Params.Comments "false") }}
         <div id="comments">
-          {{ template "_internal/disqus.html" . }}
+          {{ partial "disqus.html" . }}
         </div>
       {{ end }}
     {{ end }}

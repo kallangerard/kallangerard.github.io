@@ -1,30 +1,45 @@
 name: github pages
 
 on:
+  pull_request:
   push:
     branches:
       - master
 
 jobs:
-  deploy:
-    runs-on: ubuntu-18.04
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # for the deploy step
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.76.4'
+          # Do not bump past 0.169.x: Hugo 0.170 removed libsass, and the theme's
+          # SCSS does not yet compile with its replacement, Dart Sass.
+          hugo-version: '0.169.0'
           extended: true
 
       - name: Build
         run: hugo --minify
 
+      - name: Check output
+        run: |
+          for f in index.html 404.html index.xml sitemap.xml robots.txt \
+              posts/index.html reading-list/index.html \
+              posts/2020/10/how-to-use-traefik-v2-with-home-assistant/index.html; do
+            test -s "public/$f" || { echo "::error::missing public/$f"; exit 1; }
+          done
+          test "$(cat public/CNAME)" = www.kallan.dev || { echo "::error::unexpected CNAME"; exit 1; }
+
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+        if: github.event_name == 'push'
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
