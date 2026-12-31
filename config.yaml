@@ -2,15 +2,15 @@ baseurl: https://kallan.dev/
 copyright: Kallan Gerard
 title: Kallan Gerard
 defaultContentLanguage: en
-languageCode: en-us
-
-googleAnalytics: "UA-176245800-1"
+locale: en-us
 
 theme: hello-friend-ng
-paginate: 10
+pagination:
+  pagerSize: 10
 
-PygmentsCodeFences: true
-PygmentsStyle: "monokai"
+markup:
+  highlight:
+    style: monokai
 
 archetypeDir: archetypes
 contentDir: content
@@ -27,20 +27,20 @@ enableRobotsTXT: true
 enableGitInfo: false
 enableEmoji: true
 enableMissingTranslationPlaceholders: false
-disableRSS: false
-disableSitemap: false
-disable404: false
 disableHugoGeneratorInject: false
 
 permalinks: 
   posts: "/posts/:year/:month/:title/"
 
-author: 
-  name: Kallan Gerard
-
-disqusShortname: kallangerard
+services:
+  disqus:
+    shortname: kallangerard
 
 params:
+  author:
+    name: Kallan Gerard
+  enableThemeToggle: true
+  enableReadingTime: true
   dateform: "2 Jan, 2006"
   dateformShort: "2 Jan"
   dateformNum: "2006-01-02"
