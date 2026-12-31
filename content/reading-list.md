@@ -1,6 +1,6 @@
 ---
 title: 'Reading List'
-type: reading-list
+type: posts
 date: 2020-10-25T19:40:58+08:00
 draft: false
 ---

@@ -32,10 +32,6 @@ disableHugoGeneratorInject: false
 permalinks: 
   posts: "/posts/:year/:month/:title/"
 
-services:
-  disqus:
-    shortname: kallangerard
-
 params:
   author:
     name: Kallan Gerard
@@ -54,8 +50,6 @@ params:
   keywords: "homepage, blog"
   images: [""]
 
-  defaultTheme: light
-
   Logo:
     logoText: "Kallan Gerard"
     logoHomeLink: "/"
@@ -68,8 +62,10 @@ params:
   social:
     - name: linkedin
       url: "https://www.linkedin.com/in/kallan-gerard-2a3266157/"
+      nonewpage: 0 # open in a new tab
     - name: github
       url: "https://github.com/kallangerard"
+      nonewpage: 0 # open in a new tab
 
 taxonomies:
   category: categories
