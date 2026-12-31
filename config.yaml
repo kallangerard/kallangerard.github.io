@@ -50,8 +50,6 @@ params:
   keywords: "homepage, blog"
   images: [""]
 
-  defaultTheme: light
-
   Logo:
     logoText: "Kallan Gerard"
     logoHomeLink: "/"
